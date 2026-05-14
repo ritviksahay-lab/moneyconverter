@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money Converter</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#ff9933,#ffffff,#138808);
+    height:100vh;
+    overflow:hidden;
+}
+
+/* TASKBAR */
+.navbar{
+    width:100%;
+    background:#138808;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+    position:fixed;
+    top:0;
+    left:0;
+}
+
+.navbar h2{
+    animation: slideDown 1s ease;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:yellow;
+}
+
+/* MAIN BOX */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.converter{
+    background:white;
+    padding:30px;
+    width:360px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+
+    animation: popUp 1s ease;
+}
+
+.converter h1{
+    color:#138808;
+    margin-bottom:20px;
+
+    animation: glow 2s infinite alternate;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#138808;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0f6d06;
+    transform:scale(1.05);
+}
+
+.result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+    color:#333;
+
+    animation: fadeIn 2s;
+}
+
+/* LIVE RATE BUTTON */
+.rate-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 15px;
+    background:#ff9933;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.rate-btn:hover{
+    background:#ff7700;
+    transform:scale(1.05);
+}
+
+/* ANIMATIONS */
+@keyframes popUp{
+    from{
+        transform:scale(0.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 5px #138808;
+    }
+    to{
+        text-shadow:0 0 20px #138808;
+    }
+}
+
+@keyframes slideDown{
+    from{
+        transform:translateY(-50px);
+        opacity:0;
+    }
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TASKBAR -->
+<div class="navbar">
+    <h2>💰 Currency Converter</h2>
+
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Rates</a>
+        <a href="#">About</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<div class="converter">
+
+    <h1>INR Money Converter 🇮🇳</h1>
+
+    <input type="number" id="amount" placeholder="Enter INR Amount">
+
+    <!-- MORE CURRENCIES -->
+    <select id="currency">
+        <option value="0.012">US Dollar (USD)</option>
+        <option value="0.011">Euro (EUR)</option>
+        <option value="0.0095">British Pound (GBP)</option>
+        <option value="1.75">Japanese Yen (JPY)</option>
+        <option value="0.016">Australian Dollar (AUD)</option>
+        <option value="0.010">Swiss Franc (CHF)</option>
+        <option value="0.044">UAE Dirham (AED)</option>
+        <option value="1">Indian Rupee (INR)</option>
+    </select>
+
+    <button onclick="convertMoney()">Convert</button>
+
+    <div class="result" id="result">
+        Result Here
+    </div>
+
+    <!-- WEBSITE BUTTON -->
+    <a class="rate-btn"
+       href="https://www.xe.com/currencyconverter/"
+       target="_blank">
+       Check Live Currency Rates
+    </a>
+
+</div>
+
+</div>
+
+<script>
+
+function convertMoney(){
+
+    let amount =
+        document.getElementById("amount").value;
+
+    let rate =
+        document.getElementById("currency").value;
+
+    let converted = amount * rate;
+
+    document.getElementById("result").innerHTML =
+        "Converted Money: " +
+        converted.toFixed(2);
+}
+
+</script>
+
+</body>
+</html>
